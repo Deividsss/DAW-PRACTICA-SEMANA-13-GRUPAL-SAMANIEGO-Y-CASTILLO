@@ -1,0 +1,276 @@
+{
+  "info": {
+    "name": "Biblioteca UNCP - Caso 1",
+    "description": "Autenticación, filtros, perfil y flujo de préstamos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "estudiante_token",
+      "value": ""
+    },
+    {
+      "key": "bibliotecario_token",
+      "value": ""
+    },
+    {
+      "key": "estudiante_id",
+      "value": ""
+    },
+    {
+      "key": "libro_id",
+      "value": ""
+    },
+    {
+      "key": "prestamo_id",
+      "value": ""
+    },
+    {
+      "key": "fecha_devolucion",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Token estudiante1 (Samaniego y Castillo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Token recibido', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.collectionVariables.set('estudiante_token', pm.response.json().token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"estudiante1\",\"password\":\"demo12345\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/token/"
+          }
+        },
+        {
+          "name": "Token bibliotecario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Token recibido', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.collectionVariables.set('bibliotecario_token', pm.response.json().token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"bibliotecario\",\"password\":\"demo12345\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/token/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Libros",
+      "item": [
+        {
+          "name": "Listar libros y guardar ID para préstamo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Libros listados', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const data = pm.response.json();",
+                  "    const books = data.results || data;",
+                  "    pm.collectionVariables.set('libro_id', books[0].id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/libros/"
+          }
+        },
+        {
+          "name": "Filtrar libros disponibles por categoría y años",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/libros/?disponible=true&categoria=ingenieria&anio__gte=2020&anio__lte=2026"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estudiante",
+      "item": [
+        {
+          "name": "Ver perfil (guardar ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Perfil propio', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.collectionVariables.set('estudiante_id', pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{estudiante_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/usuarios/perfil/"
+          }
+        },
+        {
+          "name": "Crear préstamo propio",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('fecha_devolucion', new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Préstamo creado', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.collectionVariables.set('prestamo_id', pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{estudiante_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"usuario\":\"{{estudiante_id}}\",\"libro\":\"{{libro_id}}\",\"fecha_devolucion\":\"{{fecha_devolucion}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/prestamos/"
+          }
+        },
+        {
+          "name": "Ver mis préstamos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{estudiante_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/prestamos/"
+          }
+        },
+        {
+          "name": "Devolver préstamo guardado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{estudiante_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/prestamos/{{prestamo_id}}/devolver/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bibliotecario",
+      "item": [
+        {
+          "name": "Ver préstamos vencidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{bibliotecario_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/prestamos/vencidos/"
+          }
+        }
+      ]
+    }
+  ]
+}

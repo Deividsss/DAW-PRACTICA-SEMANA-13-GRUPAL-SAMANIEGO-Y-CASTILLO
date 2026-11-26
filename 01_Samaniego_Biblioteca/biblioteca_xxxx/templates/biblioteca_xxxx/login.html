@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Biblioteca UNCP</title>
+  <link rel="stylesheet" href="{% static 'biblioteca_xxxx/css/library.css' %}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand brand-login" href="{% url 'biblioteca_home' %}">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Biblioteca <strong>UNCP</strong></span>
+    </a>
+    <p class="eyebrow">Acceso a la plataforma</p>
+    <h1>Bienvenido</h1>
+    <p class="muted">Ingresa con tu cuenta de estudiante o bibliotecario.</p>
+
+    {% if error %}
+      <p class="alert" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="username">Usuario</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password"
+             autocomplete="current-password" required>
+      <button class="button button-primary button-wide" type="submit">Iniciar sesión</button>
+    </form>
+
+    <p class="login-help">
+      Cuenta estudiante demo: <code>estudiante1</code> · <code>demo12345</code>
+    </p>
+  </main>
+</body>
+</html>

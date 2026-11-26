@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal de la Biblioteca UNCP">
+  <title>Biblioteca UNCP</title>
+  <link rel="stylesheet" href="{% static 'biblioteca_xxxx/css/library.css' %}">
+  <script src="{% static 'biblioteca_xxxx/js/library.js' %}" defer></script>
+</head>
+<body>
+  <form id="csrf-form" hidden>{% csrf_token %}</form>
+  <header class="topbar">
+    <a class="brand" href="{% url 'biblioteca_catalogo' %}">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Biblioteca <strong>UNCP</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="{% url 'biblioteca_catalogo' %}" {% if page == "catalogo" or page == "libro" %}aria-current="page"{% endif %}>Catálogo</a>
+      <a href="{% url 'biblioteca_prestamos' %}" {% if page == "prestamos" %}aria-current="page"{% endif %}>Préstamos</a>
+      <a href="{% url 'biblioteca_favoritos' %}" {% if page == "favoritos" %}aria-current="page"{% endif %}>Favoritos</a>
+    </nav>
+    <div class="account-nav">
+      <a class="profile-link" href="{% url 'biblioteca_perfil' %}">
+        <span class="avatar" aria-hidden="true">{{ request.user.get_full_name|default:request.user.username|slice:":1"|upper }}</span>
+        <span class="profile-name">{{ request.user.get_full_name|default:request.user.username }}</span>
+      </a>
+      {% if request.user.is_staff %}
+        <a class="admin-link" href="{% url 'admin:index' %}">Admin</a>
+      {% endif %}
+      <form method="post" action="{% url 'biblioteca_logout' %}">
+        {% csrf_token %}
+        <button class="button button-quiet button-small" type="submit">Salir</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="library-app"
+        class="page-shell"
+        data-page="{{ page }}"
+        data-book-id="{{ book_id|default:'' }}"
+        data-username="{{ request.user.username }}"
+        data-display-name="{{ request.user.get_full_name|default:request.user.username }}"
+        data-email="{{ request.user.email }}"
+        data-account-type="{{ account_type }}">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Biblioteca universitaria</p>
+        {% if page == "catalogo" %}
+          <h1>Catálogo de libros</h1>
+          <p class="muted">Encuentra un libro y consulta su disponibilidad.</p>
+        {% elif page == "libro" %}
+          <a class="back-link" href="{% url 'biblioteca_catalogo' %}">← Volver al catálogo</a>
+          <h1>Detalle del libro</h1>
+        {% elif page == "prestamos" %}
+          <h1>Mis préstamos</h1>
+          <p class="muted">Consulta tus préstamos y registra devoluciones.</p>
+        {% elif page == "favoritos" %}
+          <h1>Mis favoritos</h1>
+          <p class="muted">Tu lista personal de libros guardados.</p>
+        {% else %}
+          <h1>Mi perfil</h1>
+          <p class="muted">Información de tu cuenta y actividad bibliotecaria.</p>
+        {% endif %}
+      </div>
+      {% if page == "catalogo" %}
+        <a class="button button-primary" href="{% url 'biblioteca_prestamos' %}">Ver mis préstamos</a>
+      {% endif %}
+    </div>
+    <div id="app-message" class="message" role="status" aria-live="polite"></div>
+    <div id="app-content" aria-live="polite">
+      <div class="loading"><span class="spinner" aria-hidden="true"></span> Cargando…</div>
+    </div>
+  </main>
+  <footer class="footer">Biblioteca UNCP · Plataforma de consulta y préstamos</footer>
+</body>
+</html>
