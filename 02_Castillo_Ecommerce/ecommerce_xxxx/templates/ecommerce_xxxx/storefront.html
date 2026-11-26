@@ -1,0 +1,135 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Compra tecnología en TecnoMarket Perú: laptops, smartphones, componentes y accesorios.">
+  <title>TecnoMarket Perú | Tecnología para avanzar</title>
+  <link rel="stylesheet" href="{% static 'ecommerce_xxxx/storefront.css' %}">
+  <script src="{% static 'ecommerce_xxxx/storefront.js' %}" defer></script>
+</head>
+<body>
+  <div class="announcement">Envíos a todo el Perú <span>·</span> Compra segura <span>·</span> Soporte de lunes a sábado</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="TecnoMarket, inicio">
+      <span class="brand-mark">T</span>
+      <span>tecno<span class="brand-light">market</span><small>PERÚ</small></span>
+    </a>
+    <form class="search" id="search-form" role="search">
+      <label class="sr-only" for="search-input">Buscar productos</label>
+      <input id="search-input" type="search" placeholder="¿Qué tecnología estás buscando?" autocomplete="off">
+      <button type="submit" aria-label="Buscar">⌕</button>
+    </form>
+    <nav class="header-actions" aria-label="Acciones">
+      <a class="nav-link" href="#catalogo">Catálogo</a>
+      <a class="nav-link docs-link" href="/api/docs/">API docs</a>
+      <button class="account-button" id="login-open"><span aria-hidden="true">♙</span><span id="account-label">Ingresar</span></button>
+      <button class="cart-button" id="cart-open" aria-label="Abrir carrito">
+        <span aria-hidden="true">▱</span><span>Carrito</span><b id="cart-count">0</b>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> TECNOLOGÍA QUE TE MUEVE</p>
+        <h1>Tu próxima gran<br>idea empieza <em>aquí.</em></h1>
+        <p class="hero-description">Encuentra equipos y accesorios para trabajar, crear y jugar. Tecnología seleccionada, garantía local y envío a todo el Perú.</p>
+        <a class="primary-button" href="#catalogo">Explorar productos <span aria-hidden="true">→</span></a>
+        <div class="hero-proof"><span class="proof-stars">★★★★★</span><span>Calidad y confianza en cada compra</span></div>
+      </div>
+      <div class="hero-art" aria-label="Selección de productos tecnológicos">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-product laptop-art"><span>◩</span><small>PRO SERIES</small></div>
+        <div class="hero-product phone-art"><span>▯</span></div>
+        <div class="floating-tag"><span class="tag-spark">✦</span><span><b>Lo último</b><small>en tecnología</small></span></div>
+        <div class="floating-chip">TECNO<br>MARKET</div>
+      </div>
+      <div class="hero-index"><span>01</span> / 03</div>
+    </section>
+
+    <section class="benefits" aria-label="Beneficios">
+      <article><span class="benefit-icon">↗</span><div><b>Envío nacional</b><small>Llegamos a todo el Perú</small></div></article>
+      <article><span class="benefit-icon">✓</span><div><b>Compra protegida</b><small>Productos con garantía</small></div></article>
+      <article><span class="benefit-icon">⌁</span><div><b>Soporte experto</b><small>Te ayudamos a elegir</small></div></article>
+      <article><span class="benefit-icon">◈</span><div><b>Pago flexible</b><small>Opciones para ti</small></div></article>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <div><p class="eyebrow dark-eyebrow">NUESTRO CATÁLOGO</p><h2>Encuentra tu próximo <em>favorito.</em></h2></div>
+        <p class="section-note">Selección para cada idea,<br>proyecto y aventura.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="category-tabs" role="group" aria-label="Filtrar por categoría">
+          <button class="category-tab active" data-category="">Todo</button>
+          <button class="category-tab" data-category="Laptops">Laptops</button>
+          <button class="category-tab" data-category="Smartphones">Smartphones</button>
+          <button class="category-tab" data-category="Componentes">Componentes</button>
+          <button class="category-tab" data-category="Accesorios">Accesorios</button>
+        </div>
+        <label class="sort-control">Ordenar
+          <select id="sort-select">
+            <option value="-fecha_creacion">Recomendados</option>
+            <option value="precio">Precio: menor a mayor</option>
+            <option value="-precio">Precio: mayor a menor</option>
+            <option value="-rating_promedio">Mejor calificados</option>
+          </select>
+        </label>
+      </div>
+      <div class="catalog-message" id="catalog-message" aria-live="polite"></div>
+      <div class="product-grid" id="product-grid"></div>
+      <button class="load-more" id="load-more" hidden>Ver más productos <span aria-hidden="true">↓</span></button>
+    </section>
+
+    <section class="promo-banner">
+      <div class="promo-symbol">✦</div>
+      <div><p class="eyebrow">TECNOLOGÍA PARA TODOS TUS PLANES</p><h2>Haz espacio para lo extraordinario.</h2></div>
+      <a href="#catalogo" class="promo-link">Descubrir catálogo <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">T</span><span>tecno<span class="brand-light">market</span><small>PERÚ</small></span></a>
+    <p>La tecnología que necesitas, más cerca de ti.</p>
+    <div><a href="/api/docs/">Documentación API</a><a href="/admin/">Administración</a></div>
+    <small>© 2026 TecnoMarket Perú. Proyecto académico de e-commerce.</small>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow dark-eyebrow">TU SELECCIÓN</p><h2>Mi carrito <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="empty-cart" id="empty-cart"><span>▱</span><b>Tu carrito está esperando</b><p>Agrega productos que te gusten y aparecerán aquí.</p><button class="text-button" id="continue-shopping">Seguir explorando →</button></div>
+    <form class="checkout-form" id="checkout-form" hidden>
+      <label>Dirección de envío<input name="direccion_envio" required maxlength="250" placeholder="Av. Arequipa 123, Lima"></label>
+      <label>Método de pago<select name="metodo_pago"><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="demo">Pago de demostración</option></select></label>
+    </form>
+    <div class="drawer-footer" id="drawer-footer" hidden>
+      <div class="price-row"><span>Subtotal</span><b id="cart-subtotal">S/ 0.00</b></div>
+      <div class="price-row"><span>IGV (18%)</span><span id="cart-tax">S/ 0.00</span></div>
+      <div class="price-row total-row"><span>Total</span><b id="cart-total">S/ 0.00</b></div>
+      <button class="checkout-button" id="checkout-button">Continuar compra <span aria-hidden="true">→</span></button>
+      <small class="secure-note">Compra protegida · Envíos a todo el Perú</small>
+    </div>
+  </aside>
+
+  <section class="login-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-hidden="true">
+    <button class="icon-button modal-close" id="login-close" aria-label="Cerrar">×</button>
+    <p class="eyebrow dark-eyebrow">BIENVENIDO DE VUELTA</p><h2 id="login-title">Ingresa a tu cuenta</h2>
+    <p class="modal-copy">Inicia sesión para finalizar tu compra y consultar tus órdenes.</p>
+    <form id="login-form">
+      <label>Usuario<input name="username" autocomplete="username" required placeholder="Tu usuario"></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+      <p class="form-error" id="login-error" aria-live="polite"></p>
+      <button class="checkout-button" type="submit">Ingresar <span aria-hidden="true">→</span></button>
+    </form>
+    <small class="demo-hint">Demo: cliente1 / demo12345</small>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

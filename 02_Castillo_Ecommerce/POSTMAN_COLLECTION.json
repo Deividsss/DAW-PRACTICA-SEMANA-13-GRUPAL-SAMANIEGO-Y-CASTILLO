@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "TecnoMarket API - Semana 13",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "producto_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Documentación Swagger",
+      "request": { "method": "GET", "url": "{{base_url}}/api/docs/" }
+    },
+    {
+      "name": "Listar y filtrar productos",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/productos/?categoria=laptops&marca=dell&precio_min=500&disponible=true&ordering=-precio"
+      }
+    },
+    {
+      "name": "Buscar productos",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/productos/?search=gaming%20laptop"
+      }
+    },
+    {
+      "name": "Obtener token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"cliente1\",\"password\":\"demo12345\"}"
+        },
+        "url": "{{base_url}}/api/token/"
+      }
+    },
+    {
+      "name": "Obtener JWT con expiración",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"cliente1\",\"password\":\"demo12345\"}"
+        },
+        "url": "{{base_url}}/api/jwt/token/"
+      }
+    },
+    {
+      "name": "Ver carrito",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Token {{token}}" }],
+        "url": "{{base_url}}/api/carrito/"
+      }
+    },
+    {
+      "name": "Agregar al carrito",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Token {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"producto_id\":{{producto_id}},\"cantidad\":1}"
+        },
+        "url": "{{base_url}}/api/carrito/agregar/"
+      }
+    },
+    {
+      "name": "Checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Token {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"direccion_envio\":\"Av. Arequipa 123, Lima\",\"metodo_pago\":\"demo\"}"
+        },
+        "url": "{{base_url}}/api/carrito/checkout/"
+      }
+    },
+    {
+      "name": "Mis órdenes",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Token {{token}}" }],
+        "url": "{{base_url}}/api/ordenes/mis-ordenes/"
+      }
+    }
+  ]
+}
